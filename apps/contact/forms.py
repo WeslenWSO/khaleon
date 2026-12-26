@@ -9,23 +9,23 @@ class ContactForm(forms.ModelForm):
         fields = ["name", "email", "phone", "company", "message"]
         widgets = {
             "name": forms.TextInput(attrs={
-                "class": "w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none",
+                "class": "form-field",
                 "placeholder": "Seu nome completo",
             }),
             "email": forms.EmailInput(attrs={
-                "class": "w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none",
+                "class": "form-field",
                 "placeholder": "seu@email.com",
             }),
             "phone": forms.TextInput(attrs={
-                "class": "w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none",
+                "class": "form-field",
                 "placeholder": "(11) 99999-9999",
             }),
             "company": forms.TextInput(attrs={
-                "class": "w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none",
+                "class": "form-field",
                 "placeholder": "Nome da empresa",
             }),
             "message": forms.Textarea(attrs={
-                "class": "w-full px-4 py-3 rounded-lg border border-slate-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none",
+                "class": "form-field",
                 "placeholder": "Como podemos ajudar?",
                 "rows": 5,
             }),

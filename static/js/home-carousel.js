@@ -3,11 +3,13 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
     }
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const heroEl = document.querySelector('.hero-swiper');
     if (heroEl) {
         new Swiper('.hero-swiper', {
             loop: true,
-            autoplay: {
+            autoplay: reduceMotion ? false : {
                 delay: 5500,
                 disableOnInteraction: false,
             },
@@ -18,10 +20,6 @@ document.addEventListener('DOMContentLoaded', function () {
                 el: '.hero-swiper-pagination',
                 clickable: true,
             },
-            navigation: {
-                prevEl: '.hero-swiper-prev',
-                nextEl: '.hero-swiper-next',
-            },
         });
     }
 
@@ -29,7 +27,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (blogEl) {
         new Swiper('.blog-swiper', {
             loop: true,
-            autoplay: {
+            autoplay: reduceMotion ? false : {
                 delay: 6000,
                 disableOnInteraction: false,
             },

@@ -8,66 +8,59 @@
 {% block content %}
 {% include "pages/core/home_hero.html" %}
 
-{% include "components/system_access_card.html" %}
-
-{% include "components/partners.html" %}
-
 {% if stats %}
-<section class="py-12 bg-white border-b border-slate-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
-            {% for stat in stats %}
-            <div>
-                <p class="text-3xl font-bold text-khaleon-accent">{{ stat.value }}</p>
-                <p class="text-slate-600 text-sm mt-1">{{ stat.label }}</p>
-            </div>
-            {% endfor %}
-        </div>
+<section class="py-12 xl:hidden">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 sm:grid-cols-3 gap-8">
+        {% include "components/stats.html" %}
     </div>
 </section>
 {% endif %}
 
-<section class="py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-            <h2 class="text-3xl font-bold text-khaleon-dark mb-4">Por que escolher a Khaleon IA?</h2>
-            <p class="text-slate-600 max-w-2xl mx-auto">Combinamos expertise em BPO com tecnologia de ponta para entregar resultados mensuráveis.</p>
-        </div>
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="text-center p-6">
-                <div class="w-14 h-14 mx-auto rounded-full bg-khaleon-accent/10 flex items-center justify-center text-khaleon-accent mb-4">
+{% include "components/system_access_card.html" %}
+
+{% include "components/partners.html" %}
+
+<section class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6">
+        <p class="eyebrow mb-4">Diferenciais</p>
+        <h2 class="section-title mb-6">Por que escolher a <span class="text-khaleon-accent italic">Khaleon IA?</span></h2>
+        <p class="text-slate-400 text-lg font-light max-w-2xl mb-14">Combinamos expertise em BPO com tecnologia de ponta para entregar resultados mensuráveis.</p>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="glass-card p-8">
+                <div class="icon-box mb-8">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 </div>
-                <h3 class="font-semibold text-khaleon-dark mb-2">Automação inteligente</h3>
-                <p class="text-slate-600 text-sm">Processos otimizados com RPA e IA para máxima eficiência operacional.</p>
+                <h3 class="text-2xl font-bold text-white mb-4">Automação inteligente</h3>
+                <p class="text-slate-400 leading-relaxed">Processos otimizados com RPA e IA para máxima eficiência operacional.</p>
             </div>
-            <div class="text-center p-6">
-                <div class="w-14 h-14 mx-auto rounded-full bg-khaleon-indigo/10 flex items-center justify-center text-khaleon-indigo mb-4">
+            <div class="accent-card p-8">
+                <div class="icon-box mb-8">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 </div>
-                <h3 class="font-semibold text-khaleon-dark mb-2">Redução de custos</h3>
-                <p class="text-slate-600 text-sm">Até 40% de economia operacional sem comprometer a qualidade.</p>
+                <h3 class="text-2xl font-bold mb-4">Redução de custos</h3>
+                <p class="text-black/80 leading-relaxed">Até 40% de economia operacional sem comprometer a qualidade.</p>
             </div>
-            <div class="text-center p-6">
-                <div class="w-14 h-14 mx-auto rounded-full bg-emerald-500/10 flex items-center justify-center text-emerald-600 mb-4">
+            <div class="glass-card p-8">
+                <div class="icon-box mb-8">
                     <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 </div>
-                <h3 class="font-semibold text-khaleon-dark mb-2">Compliance total</h3>
-                <p class="text-slate-600 text-sm">Processos auditáveis e conformidade com LGPD e normas do setor.</p>
+                <h3 class="text-2xl font-bold text-white mb-4">Compliance total</h3>
+                <p class="text-slate-400 leading-relaxed">Processos auditáveis e conformidade com LGPD e normas do setor.</p>
             </div>
         </div>
     </div>
 </section>
 
 {% if services %}
-<section class="py-20 bg-slate-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between mb-12">
+<section class="py-20 md:py-28 bg-white/[0.02]">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
             <div>
-                <h2 class="text-3xl font-bold text-khaleon-dark mb-2">Nossos serviços</h2>
-                <p class="text-slate-600">Soluções completas de BPO com tecnologia integrada.</p>
+                <p class="eyebrow mb-4">O que fazemos</p>
+                <h2 class="section-title mb-6">Nossos <span class="text-khaleon-accent">serviços</span></h2>
+                <p class="text-slate-400 text-lg font-light max-w-2xl">Soluções completas de BPO com tecnologia integrada.</p>
             </div>
-            <a href="{% url 'services:list' %}" class="mt-4 sm:mt-0 text-khaleon-accent font-medium hover:underline">Ver todos &rarr;</a>
+            <a href="{% url 'services:list' %}" class="shrink-0 text-sm font-bold text-white hover:text-khaleon-accent transition-colors">Ver todos os serviços &rarr;</a>
         </div>
         <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {% for service in services %}
@@ -79,58 +72,44 @@
 {% endif %}
 
 {% if posts %}
-<section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-            <h2 class="text-3xl font-bold text-khaleon-dark mb-2">Blog</h2>
-            <p class="text-slate-600">Mantenha-se atualizado — insights sobre BPO, automação e transformação digital.</p>
-        </div>
-
-        <div class="relative blog-carousel-wrap">
-            <div class="swiper blog-swiper">
-                <div class="swiper-wrapper pb-2">
-                    {% for post in posts %}
-                    <div class="swiper-slide h-auto">
-                        <a href="{% url 'blog:detail' post.slug %}" class="group block bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg border border-slate-100 transition-all h-full">
-                            {% if post.image %}
-                            <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full h-48 object-cover">
-                            {% else %}
-                            <div class="w-full h-48 bg-gradient-to-br from-khaleon-accent/20 to-khaleon-indigo/20"></div>
-                            {% endif %}
-                            <div class="p-6">
-                                {% if post.category %}
-                                <span class="text-xs font-semibold text-khaleon-accent uppercase tracking-wide">{{ post.category.name }}</span>
-                                {% endif %}
-                                <h3 class="text-lg font-semibold text-khaleon-dark mt-2 group-hover:text-khaleon-accent transition-colors line-clamp-2">{{ post.title }}</h3>
-                                <p class="text-slate-600 text-sm mt-2 line-clamp-3">{{ post.excerpt }}</p>
-                            </div>
-                        </a>
-                    </div>
-                    {% endfor %}
-                </div>
+<section class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-14">
+            <div>
+                <p class="eyebrow mb-4">Blog</p>
+                <h2 class="section-title mb-6">Mantenha-se <span class="text-khaleon-accent">atualizado</span></h2>
+                <p class="text-slate-400 text-lg font-light max-w-2xl">Insights sobre BPO, automação e transformação digital.</p>
             </div>
-            <button type="button" class="blog-swiper-prev" aria-label="Artigo anterior">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <button type="button" class="blog-swiper-next" aria-label="Próximo artigo">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-            </button>
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="{% url 'blog:list' %}" class="mr-3 text-sm font-bold text-white hover:text-khaleon-accent transition-colors">Ver todos os artigos &rarr;</a>
+                <button type="button" class="blog-swiper-prev" aria-label="Artigo anterior">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button type="button" class="blog-swiper-next" aria-label="Próximo artigo">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
         </div>
-
-        <div class="text-center mt-8">
-            <a href="{% url 'blog:list' %}" class="text-khaleon-accent font-medium hover:underline">Ver todos os artigos &rarr;</a>
+        <div class="swiper blog-swiper">
+            <div class="swiper-wrapper py-1">
+                {% for post in posts %}
+                <div class="swiper-slide !h-auto">{% include "components/post_card.html" %}</div>
+                {% endfor %}
+            </div>
         </div>
     </div>
 </section>
 {% endif %}
 
-<section class="py-20 bg-gradient-to-r from-khaleon-dark to-khaleon-indigo text-white">
-    <div class="max-w-4xl mx-auto px-4 text-center">
-        <h2 class="text-3xl font-bold mb-4">Pronto para transformar seus processos?</h2>
-        <p class="text-slate-300 mb-8">Fale com nossos especialistas e descubra como a Khaleon IA pode impulsionar seu negócio.</p>
-        <a href="{% url 'contact:contact' %}" class="inline-block bg-khaleon-accent hover:bg-cyan-400 text-khaleon-dark px-8 py-3 rounded-lg font-semibold transition-colors">
-            Solicitar proposta
-        </a>
+<section class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="accent-card px-8 py-14 md:p-20 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10">
+            <div>
+                <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight max-w-2xl mb-4">Pronto para transformar seus processos?</h2>
+                <p class="text-black/80 text-lg max-w-xl">Fale com nossos especialistas e descubra como a Khaleon IA pode impulsionar seu negócio.</p>
+            </div>
+            <a href="{% url 'contact:contact' %}" class="shrink-0 self-start lg:self-center bg-black text-white hover:scale-105 transition-transform rounded-xl px-8 py-4 text-sm font-extrabold uppercase tracking-widest">Solicitar proposta</a>
+        </div>
     </div>
 </section>
 {% endblock %}

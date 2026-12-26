@@ -4,7 +4,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (menuBtn && mobileMenu) {
         menuBtn.addEventListener('click', function () {
-            mobileMenu.classList.toggle('hidden');
+            const hidden = mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!hidden));
         });
     }
 });

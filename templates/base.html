@@ -10,24 +10,18 @@
     <meta property="og:type" content="website">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Orbitron', 'sans-serif'],
+                        sans: ['Sora', 'sans-serif'],
                     },
                     colors: {
                         khaleon: {
-                            dark: '#001428',
-                            cobalt: '#0047AB',
-                            accent: '#00D2FF',
-                            gold: '#FFD700',
-                            indigo: '#6366F1',
-                            light: '#F0F4F8',
+                            accent: 'rgb(var(--accent) / <alpha-value>)',
                         }
                     }
                 }
@@ -37,19 +31,18 @@
     {% load static %}
     <link rel="icon" type="image/png" href="{% static 'img/khaleon-hero.png' %}">
     <meta property="og:image" content="{% static 'img/khaleon-hero.png' %}">
-    <link rel="stylesheet" href="{% static 'css/main.css' %}">
     {% block extra_head %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
 </head>
-<body class="font-sans bg-khaleon-light text-slate-800 antialiased">
-    <header class="sticky top-0 z-40">
-        {% include "components/top_bar.html" %}
+<body class="font-sans text-slate-300 antialiased">
+    <header class="fixed top-4 md:top-6 inset-x-0 z-40 px-4">
         {% include "components/navbar.html" %}
     </header>
 
     {% if messages %}
     <div class="fixed top-28 right-4 z-50 space-y-2">
         {% for message in messages %}
-        <div class="px-4 py-3 rounded-lg shadow-lg text-white {% if message.tags == 'success' %}bg-emerald-600{% else %}bg-slate-700{% endif %}">
+        <div class="px-4 py-3 rounded-lg shadow-lg text-white {% if message.tags == 'success' %}bg-emerald-600{% else %}bg-zinc-800{% endif %}">
             {{ message }}
         </div>
         {% endfor %}

@@ -1,0 +1,17 @@
+<a href="{% url 'blog:detail' post.slug %}" class="group glass-card flex flex-col h-full overflow-hidden">
+    {% if post.image %}
+    <img src="{{ post.image.url }}" alt="" class="w-full h-52 object-cover" loading="lazy">
+    {% else %}
+    <div class="w-full h-52 bg-gradient-to-br from-khaleon-accent/25 to-transparent"></div>
+    {% endif %}
+    <div class="flex flex-col flex-1 p-8">
+        {% if post.category %}
+        <span class="eyebrow">{{ post.category.name }}</span>
+        {% endif %}
+        <h3 class="text-xl font-bold text-white mt-3 line-clamp-2">{{ post.title }}</h3>
+        <p class="text-slate-400 text-sm leading-relaxed mt-3 line-clamp-3">{{ post.excerpt }}</p>
+        {% if post.published_at %}
+        <p class="text-slate-400 text-xs mt-auto pt-6">{{ post.published_at|date:"d/m/Y" }}</p>
+        {% endif %}
+    </div>
+</a>

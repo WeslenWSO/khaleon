@@ -1,0 +1,6 @@
+{% for stat in stats %}
+<div class="border-l border-white/10 pl-6">
+    <p class="text-3xl font-extrabold text-white">{{ stat.value }}</p>
+    <p class="text-khaleon-accent text-xs font-bold uppercase tracking-wider mt-1">{{ stat.label }}</p>
+</div>
+{% endfor %}

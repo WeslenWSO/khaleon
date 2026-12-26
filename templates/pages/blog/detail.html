@@ -4,13 +4,13 @@
 {% block meta_description %}{{ post.seo_description }}{% endblock %}
 
 {% block content %}
-<section class="pt-24 pb-12 bg-khaleon-dark text-white">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<section class="page-hero">
+    <div class="max-w-3xl mx-auto px-6 py-12">
         <a href="{% url 'blog:list' %}" class="text-khaleon-accent text-sm hover:underline mb-4 inline-block">&larr; Voltar ao blog</a>
         {% if post.category %}
-        <span class="text-khaleon-accent text-sm font-medium">{{ post.category.name }}</span>
+        <span class="eyebrow block mt-4">{{ post.category.name }}</span>
         {% endif %}
-        <h1 class="text-4xl font-bold mt-2 mb-4">{{ post.title }}</h1>
+        <h1 class="page-title page-title--long mt-2 mb-4">{{ post.title }}</h1>
         {% if post.published_at %}
         <p class="text-slate-400 text-sm">{{ post.published_at|date:"d F Y" }}</p>
         {% endif %}
@@ -18,11 +18,11 @@
 </section>
 
 <section class="py-20">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-3xl mx-auto px-6">
         {% if post.image %}
-        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full rounded-xl shadow-lg mb-8">
+        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full rounded-[2rem] mb-8">
         {% endif %}
-        <div class="prose prose-slate max-w-none">
+        <div class="prose">
             {{ post.content|linebreaks }}
         </div>
     </div>

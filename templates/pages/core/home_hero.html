@@ -1,38 +1,55 @@
-{% load static %}
+{% load static titles %}
 <section class="hero-carousel relative">
-    <div class="swiper hero-swiper h-[420px] sm:h-[480px] lg:h-[540px]">
+    <div class="swiper hero-swiper">
         <div class="swiper-wrapper">
             <div class="swiper-slide">
-                <div class="hero-slide-bg" style="background-image: linear-gradient(rgba(0, 20, 40, 0.72), rgba(0, 20, 40, 0.72)), url('{% static 'img/khaleon-hero.png' %}'); background-size: cover; background-position: center;"></div>
+                <div class="hero-slide-bg" style="background-image: url('{% static 'img/khaleon-hero.png' %}'); background-position: top;"></div>
                 <div class="hero-slide-content">
-                    <h1 class="hero-slide-title">{{ config.hero_title|default:"Khaleon IA — BPO inteligente com tecnologia de ponta" }}</h1>
+                    <span class="hero-badge">Inteligência artificial</span>
+                    {% with title=config.hero_title|default:"Khaleon IA — BPO inteligente com tecnologia de ponta"|split_title %}
+                    <h1 class="hero-slide-title"><span>{{ title.0 }}</span> <span class="hero-highlight">{{ title.1 }}</span></h1>
+                    {% endwith %}
                     <p class="hero-slide-subtitle">{{ config.hero_subtitle|default:"Automatizamos processos, reduzimos custos e elevamos a eficiência do seu negócio com inteligência artificial." }}</p>
-                    <a href="{{ config.hero_cta_url|default:'/contato/' }}" class="hero-slide-cta">{{ config.hero_cta_text|default:"Fale conosco" }}</a>
+                    <div class="flex flex-wrap gap-4 mt-10">
+                        <a href="{{ config.hero_cta_url|default:'/contato/' }}" class="btn-primary">{{ config.hero_cta_text|default:"Fale conosco" }}</a>
+                        <a href="{% url 'core:about' %}" class="btn-outline">Sobre nós</a>
+                    </div>
                 </div>
             </div>
             <div class="swiper-slide">
-                <div class="hero-slide-bg" style="background-image: linear-gradient(rgba(0, 20, 40, 0.75), rgba(0, 71, 171, 0.65)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80');"></div>
+                <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1600&q=80');"></div>
                 <div class="hero-slide-content">
-                    <h2 class="hero-slide-title">Soluções de BPO que transformam sua operação</h2>
+                    <span class="hero-badge">BPO com tecnologia</span>
+                    <h2 class="hero-slide-title"><span>Soluções de BPO</span> <span class="hero-highlight">que transformam sua operação</span></h2>
                     <p class="hero-slide-subtitle">Você cuida do seu negócio — nós cuidamos dos processos com tecnologia e excelência operacional.</p>
-                    <a href="{% url 'services:list' %}" class="hero-slide-cta">Conheça nossos serviços</a>
+                    <div class="flex flex-wrap gap-4 mt-10">
+                        <a href="{% url 'services:list' %}" class="btn-primary">Conheça nossos serviços</a>
+                    </div>
                 </div>
             </div>
             <div class="swiper-slide">
-                <div class="hero-slide-bg" style="background-image: linear-gradient(rgba(0, 20, 40, 0.78), rgba(0, 20, 40, 0.78)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80');"></div>
+                <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80');"></div>
                 <div class="hero-slide-content">
-                    <h2 class="hero-slide-title">Dashboard Conta Azul integrado ao seu BPO</h2>
+                    <span class="hero-badge">Gestão financeira</span>
+                    <h2 class="hero-slide-title"><span>Dashboard Conta Azul</span> <span class="hero-highlight">integrado ao seu BPO</span></h2>
                     <p class="hero-slide-subtitle">Receitas, despesas e indicadores financeiros em um painel visual e intuitivo.</p>
-                    <a href="{% url 'services:detail' 'dashboard-conta-azul' %}" class="hero-slide-cta">Ver dashboard demo</a>
+                    <div class="flex flex-wrap gap-4 mt-10">
+                        <a href="{% url 'services:detail' 'dashboard-conta-azul' %}" class="btn-primary">Ver dashboard demo</a>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="hero-swiper-pagination swiper-pagination"></div>
-        <button type="button" class="hero-swiper-prev" aria-label="Slide anterior">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
-        </button>
-        <button type="button" class="hero-swiper-next" aria-label="Próximo slide">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-        </button>
     </div>
+
+    {% if stats %}
+    <div class="hero-stats">
+        {% for stat in stats|slice:":3" %}
+        <div class="hero-stat">
+            <span class="text-2xl font-extrabold text-white">{{ stat.value }}</span>
+            <span class="text-[9px] font-bold uppercase tracking-wider text-slate-300 mt-1">{{ stat.label }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 </section>
